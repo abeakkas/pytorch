@@ -4292,6 +4292,8 @@ def install_guard(*guards: Guard, skip: int = 0) -> None:
     for guard in guards:
         assert isinstance(guard, Guard)
 
+        if "__mro__" in guard.name:
+            continue
         if is_from_skip_guard_source(guard.originating_source):
             continue
         add(guard, collect_debug_stack=collect_debug_stack, skip=skip + 1)
