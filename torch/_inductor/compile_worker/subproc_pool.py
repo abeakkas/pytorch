@@ -143,12 +143,8 @@ class SubprocPool:
             sys.executable,
             os.path.join(os.path.dirname(__file__), "__main__.py"),
         ]
-        if path := config.worker_path_override:
-            if os.path.isfile(path) and os.access(path, os.X_OK):
-                log.info("Using worker at: %s", path)
-                cmd = [path]
-            else:
-                log.error("Invalid worker path: %s", path)
+        if binary := find_compile_subproc_binary() is not None:
+            cmd = [binary]
 
         args = [
             f"--pickler={self.pickler.__class__.__module__}.{self.pickler.__class__.__name__}",
